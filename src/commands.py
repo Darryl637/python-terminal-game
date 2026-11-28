@@ -289,7 +289,8 @@ async def showstock(arguments: CommandArguments):
 
 
 async def areas(arguments: CommandArguments):
-    print(arguments.state.areas)
+    for area, value in arguments.state.areas.items():
+        print(area, value)
     return DO_NOT_PRINT
 
 

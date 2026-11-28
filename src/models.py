@@ -229,7 +229,7 @@ class Transport(BaseModel):
 class State(BaseModel):
     transports: List[Transport] = []
     campaigns: List[Campaign] = []
-    areas: list[str] = []
+    areas: dict[str, int] = {}
     rooms: dict[str, Room] = (
         ROOMS  # "Room" the quotes are saying to wait until file is loaded
     )
@@ -451,8 +451,13 @@ class State(BaseModel):
 
     def generate_id(self, areatype: str):
         if areatype not in self.areas:
-            self.areas.append(areatype)
-        return generate_id()
+            startingvalue = len(self.areas) * 10000
+            self.areas[areatype] = startingvalue
+
+        else:
+            currvalue = self.areas[areatype]
+            self.areas[areatype] = currvalue + 1
+        return "Vnum" + str(self.areas[areatype])
 
     def make_room(
         self, room_name: str, todirection: str, fromdirection: str, areatype: str

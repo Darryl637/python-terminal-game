@@ -5,7 +5,7 @@
       "name": "Star Commuter 2000",
       "room_index": 0,
       "is_docked": false,
-      "ticks_remaining": 5,
+      "ticks_remaining": 1,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -24,7 +24,7 @@
       "name": "shuttle 1234",
       "room_index": 1,
       "is_docked": true,
-      "ticks_remaining": 5,
+      "ticks_remaining": 1,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -51,7 +51,7 @@
           "hitroll": 0,
           "damageroll": 0,
           "armor": 0,
-          "Hp": 325,
+          "Hp": 312,
           "max": {
             "Strength": 0,
             "Dexterity": 0,
@@ -81,7 +81,7 @@
           "hitroll": 0,
           "damageroll": 0,
           "armor": 0,
-          "Hp": 325,
+          "Hp": 312,
           "max": {
             "Strength": 0,
             "Dexterity": 0,
@@ -104,7 +104,7 @@
         }
       ],
       "name": "Campaign 1",
-      "room_id": "e7b20f9f-edf6-4eb7-b084-70a41df2dd86",
+      "room_id": "f00a3557-cb49-4b9e-a9cc-5a35d7fb5fe0",
       "transport_id": "",
       "character_count": 2,
       "flags": {
@@ -179,9 +179,10 @@
       "ticks": 0
     }
   ],
-  "areas": [
-    "Coruscant"
-  ],
+  "areas": {
+    "Coruscant": 1,
+    "Byss": 10001
+  },
   "rooms": {
     "vnum0": {
       "areatype": "",
@@ -306,8 +307,8 @@
         }
       },
       "items": [],
-      "hpgain": -1,
-      "hptime": 1
+      "hpgain": 1,
+      "hptime": 10
     },
     "3762d5f0-f03f-4651-a5ac-71b96d6e9b21": {
       "areatype": "",
@@ -403,6 +404,24 @@
         "north": {
           "action": "gotoroom",
           "room_id": "01349c38-02ee-409c-8fe0-16a5b82ec853"
+        },
+        "south": {
+          "action": "gotoroom",
+          "room_id": "4fb57525-3c3b-4a5e-ad97-c98f785c536a"
+        }
+      },
+      "items": [],
+      "hpgain": 0,
+      "hptime": 0
+    },
+    "4fb57525-3c3b-4a5e-ad97-c98f785c536a": {
+      "areatype": "Coruscant",
+      "name": "arearoomtest",
+      "desc": "",
+      "actions": {
+        "north": {
+          "action": "gotoroom",
+          "room_id": "e7b20f9f-edf6-4eb7-b084-70a41df2dd86"
         }
       },
       "items": [],
