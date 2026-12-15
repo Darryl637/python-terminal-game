@@ -1,12 +1,12 @@
 from src.utility import (
     get_index,
-    get_number,
-    set_state_with_line,
-    set_state_with_number,
     is_valid,
     generate_id,
     validate_campaign_player_count,
 )
+from src.user_io import UserIO
+from src.user_io import ConsoleUserIO
+from src.user_io import TestUserIO
 from src.models import (
     State,
     CLONING_TUBE_ID,
@@ -22,10 +22,13 @@ from src.models import (
     MobConversation,
     BasicMob,
     MobLocation,
+    Statistics,
 )
 from unittest import mock
 import pytest
 import asyncio
+from src.game import Game
+import os
 
 TEST_DIRECTION = "north"
 OTHER_ROOM_ID = "other room"
@@ -67,6 +70,7 @@ def dummy_state():
         head=[layers, layers],
         feet=[layers],
         Hp=500,
+        max=Statistics(Hp=500),
     )
 
     state.campaigns.append(
@@ -84,6 +88,17 @@ def dummy_state():
     return state
 
 
+# should be able to type input user wants in array, NEW GAME start game add into array keep adding what you would be typing to get a game started, final string quit string to quit the game
+# this is to make a campaign character set stats and all functions involving starting new game and quiting with updating as expected for new game creation.
+async def test_game():
+    testuserio = TestUserIO(
+        ["1", "testname", "15", "15", "15", "15", "15", "500", "quit"]
+    )
+    game = Game(testuserio, "test.json")
+    await game.start()
+    os.remove("test.json")
+
+
 def test_generate_id():
     id1 = generate_id()
     id2 = generate_id()
@@ -97,6 +112,11 @@ def test_generate_id():
 def test_validate_campaign_player_count(number_of_players, is_valid):
     output = validate_campaign_player_count(number_of_players)
     assert output == is_valid
+
+
+def test__hp_change(dummy_state):
+    dummy_state.hp_change(1)
+    assert dummy_state.campaign.characters[0].Hp == 500
 
 
 def test__get_index__index_in_range():
@@ -123,31 +143,31 @@ def test__get_index__index_out_of_range():
     assert output == 5, "Invalid Index"
 
 
-@pytest.mark.asyncio
 async def test__get_number__gets_a_number_first_try():
+    console_user_io = ConsoleUserIO()
     with mock.patch("builtins.input", return_value="7"):
         prompt = "Is working"
-        output = await get_number(prompt)
+        output = await console_user_io.get_number(prompt)
         assert output == 7
 
 
-@pytest.mark.asyncio
 async def test__get_number__validates_number():
+    console_user_io = ConsoleUserIO()
     with mock.patch("builtins.input", side_effect=["7", "NAN", "5"]):
         prompt = "Is working"
 
         def validator(number):
             return number <= 5
 
-        output = await get_number(prompt, validator)
+        output = await console_user_io.get_number(prompt, validator)
         assert output == 5
 
 
-@pytest.mark.asyncio
 @mock.patch("builtins.input", side_effect=KeyboardInterrupt())
 @mock.patch("builtins.exit")
 async def test__get_number__exits_program(mock_exit, mock_input):
-    await get_number("exit prompt")
+    console_user_io = ConsoleUserIO()
+    await console_user_io.get_number("exit prompt")
     mock_exit.assert_called_once_with(0)
 
 
@@ -156,49 +176,50 @@ class Dummy:
         self.zaboomafom = 4
 
 
-@pytest.mark.asyncio
 async def test__set_state_with_line__has_value_skip():
+    console_user_io = ConsoleUserIO()
     d = Dummy()
-    await set_state_with_line(d, "zaboomafom", "testwords", skip_if_has_value=True)
+    await console_user_io.set_state_with_line(
+        d, "zaboomafom", "testwords", skip_if_has_value=True
+    )
     assert d.zaboomafom == 4
 
 
 @pytest.mark.asyncio
 async def test__set_state_with_line__stores_line():
+    console_user_io = ConsoleUserIO()
     user_input = "stringtopass"
     with mock.patch("builtins.input", side_effect=[user_input]):
         path = "zaboomafom"
         prompt = "testingwords"
         skip_if_has_value = False
         d = Dummy()
-        await set_state_with_line(d, path, prompt, skip_if_has_value)
+        await console_user_io.set_state_with_line(d, path, prompt, skip_if_has_value)
         assert d.zaboomafom == user_input
 
 
-@pytest.mark.asyncio
 async def test__mob_conversation_fill():
+    console_user_io = ConsoleUserIO()
     text = "Testing conversation"
     item_id = "conversation id"
     set_flags = {"healing": True}
     visible_flags = {"flag visible": False}
     conversation = MobConversation()
     with mock.patch(
-        "src.utility.async_input",
-        new=mock.AsyncMock(
-            side_effect=[
-                text,
-                item_id,
-                "",
-                "healing",
-                "on",
-                "",
-                "flag visible",
-                "noton",
-                "",  #
-            ],
-        ),
+        "builtins.input",
+        side_effect=[
+            text,
+            item_id,
+            "",
+            "healing",
+            "on",
+            "",
+            "flag visible",
+            "noton",
+            "",  #
+        ],
     ):
-        await conversation.fill()
+        await conversation.fill(console_user_io)
         assert conversation.text == text
         assert conversation.item_ids == [item_id]
         assert conversation.set_flags == set_flags
@@ -213,6 +234,7 @@ async def test__mob_conversation_fill():
 
 @pytest.mark.asyncio
 async def test__armor_fill__name():
+    console_user_io = ConsoleUserIO()
     user_input = "namecheck"
     price = 5
     damageroll = 1
@@ -237,7 +259,7 @@ async def test__armor_fill__name():
             armor,
         ],
     ):
-        await item.fill()
+        await item.fill(console_user_io)
         assert item.name == user_input
         assert item.value == price
         assert item.damageroll == damageroll
@@ -251,18 +273,22 @@ async def test__armor_fill__name():
 
 @pytest.mark.asyncio
 async def test__set_state_with_number__it_skips():
+    console_user_io = ConsoleUserIO()
     d = Dummy()
     path = "zaboomafom"
     prompt = "testingwords"
     skip_if_has_value = True
-    with mock.patch("src.utility.get_number") as mock_get_number:
-        await set_state_with_number(d, path, prompt, is_valid, skip_if_has_value)
-        mock_get_number.assert_not_called()
+    with mock.patch("builtins.input") as mock_input:
+        await console_user_io.set_state_with_number(
+            d, path, prompt, is_valid, skip_if_has_value
+        )
+        mock_input.assert_not_called()
     assert d.zaboomafom == 4
 
 
 @pytest.mark.asyncio
 async def test__set_state_with_number__stores_number():
+    console_user_io = ConsoleUserIO()
     user_input = "3"
     path = "zaboomafom"
     d = Dummy()
@@ -271,7 +297,9 @@ async def test__set_state_with_number__stores_number():
     with mock.patch("builtins.input", side_effect=[user_input]):
         prompt = "testingwords"
         skip_if_has_value = False
-        await set_state_with_number(d, path, prompt, is_valid, skip_if_has_value)
+        await console_user_io.set_state_with_number(
+            d, path, prompt, is_valid, skip_if_has_value
+        )
         assert d.zaboomafom == int(user_input)
 
 
@@ -284,11 +312,12 @@ def test__go_direction__does_not_have_room__it_cant_go(dummy_state):
     assert not dummy_state.go_direction("south")
 
 
-def test__make_roomc__add_a_room__it_works(dummy_state):
+def test__make_room__add_a_room__it_works(dummy_state):
     room_name = "testroom"
     to_direction = "up"
     from_direction = "down"
-    dummy_state.make_roomc(room_name, to_direction, from_direction)
+    areatype = "Coruscant"
+    dummy_state.make_room(room_name, to_direction, from_direction, areatype)
     action = dummy_state.room.actions[to_direction]
     assert isinstance(action, GoToRoomAction)
     other_room = dummy_state.rooms[action.room_id]
@@ -391,27 +420,13 @@ def test__state__say(dummy_state):
     assert dummy_state.say("store") == "They have nothing to say"
 
 
-def test__state__makeroom(dummy_state):
-    direction = "down"
-    name = "start room"
-    room_id, _ = dummy_state.make_room(direction, name)
-    assert room_id in dummy_state.rooms
-    assert room_id == dummy_state.room.actions[direction].room_id
-
-
-def test__state__make__doesnt_make_anything(dummy_state):
-    assert dummy_state.make("wrongtype")[0] is None
-
-
 def test__state__make__makes_an_armor(dummy_state):
-    do_fill = False
-    (item_id, item) = dummy_state.make("armor", do_fill)
+    (item_id, item) = dummy_state.add_item_to_item_repository("armor")
     assert dummy_state.items[item_id] == item
 
 
 def test__state__make__makes_an_weapon(dummy_state):
-    do_fill = False
-    (item_id, item) = dummy_state.make("weapon", do_fill)
+    (item_id, item) = dummy_state.add_item_to_item_repository("weapon")
     assert dummy_state.items[item_id] == item
 
 

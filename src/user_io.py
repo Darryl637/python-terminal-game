@@ -37,7 +37,7 @@ class UserIO:
             except:
                 if allows_free_form:
                     return value
-            self.print("Try again")
+            self.print("Try again get choice missing mark")
 
     async def set_state_with_choice(
         self,
@@ -79,7 +79,7 @@ class UserIO:
                 return
             except ValueError:
                 pass
-            self.print("Try again")
+            self.print("Try again get number")
 
     async def set_state_with_line(
         self, instance: Any, path: str, prompt: str, skip_if_has_value=False
@@ -129,6 +129,22 @@ class ConsoleUserIO(UserIO):
 
     def print(self, value: str):
         print(value)
+
+
+class TestUserIO(UserIO):
+    __test__ = False
+
+    async def get_input(self, display="") -> str:
+        if len(self.inputs) == 0:
+            raise Exception()
+        return self.inputs.pop(0)
+
+    def print(self, value: str):
+        self.outputs.append(value)
+
+    def __init__(self, inputs):
+        self.inputs = inputs
+        self.outputs = []
 
 
 class TkUserIO(UserIO):

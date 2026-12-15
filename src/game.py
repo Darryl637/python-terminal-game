@@ -1,27 +1,18 @@
+import asyncio
+
+import hmr  # type: ignore[import-untyped]
 from colorama import Fore
-from typing import List
+
+from src.commands import DO_NOT_PRINT, QUIT, run_command
+from src.constants import ROLLED_STATS
 from src.models import (
     Action,
-    State,
     Character,
     GoToRoomAction,
-    Armor,
-    Weapon,
-    HeldItem,
+    State,
 )
-
-
-from src.constants import ROLLED_STATS
-from src.utility import (
-    generate_id,
-    get_index,
-    validate_campaign_player_count,
-)
-from src.commands import run_command, DO_NOT_PRINT, QUIT
 from src.user_io import UserIO
-import hmr  # type: ignore[import-untyped]
-import asyncio
-import sys
+from src.utility import get_index
 
 run_command = hmr.reload(run_command)
 
@@ -30,7 +21,9 @@ class Game:
     state: State
     user_io: UserIO
 
-    def __init__(self, user_io: UserIO):
+    def __init__(self, user_io: UserIO, filename: str = "state.json"):
+        # add variable to contructor to controll filename default to state.json in test use instance passing in test.json
+        self.filename = filename
         self.load_state()
         self.user_io = user_io
 
@@ -49,14 +42,14 @@ class Game:
     async def start(self):
         await self.state.choose_campaign(self.user_io)  # -> magic -> function
         self.save_state()
-        await self.user_io.set_state_with_number(
-            self.state.campaign,
-            "character_count",
-            "How many characters are in your campaign? (1-4)",
-            validate_campaign_player_count,
-            skip_if_has_value=True,
-        )
-        self.save_state()
+        # await self.user_io.set_state_with_number(
+        #     self.state.campaign,
+        #     "character_count",
+        #     "How many characters are in your campaign? (1-4)",
+        #     validate_campaign_player_count,
+        #     skip_if_has_value=True,
+        # )
+        # self.save_state()
         characters = self.state.campaign.characters or []
         self.state.campaign.characters = characters
         for i in range(self.state.campaign.character_count):
@@ -65,6 +58,7 @@ class Game:
                 characters.append(character)
                 await self.pick_stats(character)
         needsprompt = True
+        asyncio.create_task(self.background_task())
         while True:
             room_id = self.state.campaign.room_id
             room = self.state.rooms[room_id]
@@ -122,7 +116,7 @@ class Game:
                 self.user_io.print(message)
                 self.save_state()
 
-    def get_actions(self) -> List[str]:
+    def get_actions(self) -> list[str]:
         actions = []
         roomid = self.state.campaign.room_id
         room = self.state.rooms[roomid]
@@ -144,13 +138,13 @@ class Game:
             stat_pool = stat_pool - already_allocated_stat
 
         def validate_stat(stat: int):
-            return 0 <= stat and stat <= stat_pool
+            return 0 <= stat <= stat_pool
 
         if stat_pool > 0:
             self.user_io.print(f"Pick stats for {character_name}")
             while stat_pool > 0:
                 for stat in ROLLED_STATS:
-                    value = self.user_io.get_number(
+                    value = await self.user_io.get_number(
                         f"Pick your {stat} ({stat_pool} remaining points)",
                         validate_stat,
                     )
@@ -162,12 +156,12 @@ class Game:
 
     def save_state(self):
         contents = self.state.model_dump_json(indent=2)
-        with open("state.json", "w") as f:
+        with open(self.filename, "w") as f:
             f.write(contents)
 
     def load_state(self):
         try:
-            with open("state.json", "r") as f:
+            with open(self.filename, "r") as f:
                 contents = f.read()
                 self.state = State.model_validate_json(contents)
         except FileNotFoundError:

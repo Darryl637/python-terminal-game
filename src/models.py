@@ -35,6 +35,7 @@ class Statistics(BaseModel):
     damageroll: int = 0
     armor: int = 0
     Hp: int = 0
+    exp: int = 0
 
 
 class Character(Statistics):
@@ -57,12 +58,13 @@ class Campaign(BaseModel):
     name: str = ""
     room_id: str = ""
     transport_id: str = ""
-    character_count: int = 0
+    character_count: int = 1
     flags: dict[str, bool] = {}
     inventory: List[HeldItem] = []
     gold: int = 100
     lastupdate: datetime = datetime.now()
     ticks: int = 0
+    # password: str
 
 
 class ItemBase(BaseModel):
@@ -349,7 +351,7 @@ class State(BaseModel):
                 return True
         return False
 
-    def make(
+    def add_item_to_item_repository(
         # dont format
         self,
         item: Item,

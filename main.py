@@ -7,7 +7,7 @@ from src.user_io import ConsoleUserIO, UserIO, TkUserIO
 
 async def main(user_io: UserIO):
     game = Game(user_io)
-    await asyncio.gather(game.start(), game.background_task())
+    await game.start()
 
 
 # from rich.console import Console

@@ -4,8 +4,8 @@
       "id": "asdgdsr",
       "name": "Star Commuter 2000",
       "room_index": 0,
-      "is_docked": false,
-      "ticks_remaining": 1,
+      "is_docked": true,
+      "ticks_remaining": 8,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -22,9 +22,9 @@
     {
       "id": "plugus",
       "name": "shuttle 1234",
-      "room_index": 1,
-      "is_docked": true,
-      "ticks_remaining": 1,
+      "room_index": 0,
+      "is_docked": false,
+      "ticks_remaining": 8,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -51,49 +51,21 @@
           "hitroll": 0,
           "damageroll": 0,
           "armor": 0,
-          "Hp": 312,
+          "Hp": 500,
+          "exp": 0,
           "max": {
-            "Strength": 0,
-            "Dexterity": 0,
-            "Wisdom": 0,
-            "Intelligence": 0,
-            "Constitution": 0,
+            "Strength": 15,
+            "Dexterity": 15,
+            "Wisdom": 15,
+            "Intelligence": 15,
+            "Constitution": 15,
             "hitroll": 0,
             "damageroll": 0,
             "armor": 0,
-            "Hp": 500
+            "Hp": 500,
+            "exp": 0
           },
-          "name": "bob",
-          "head": [],
-          "torso": [],
-          "waist": [],
-          "legs": [],
-          "hands": [],
-          "feet": [],
-          "arms": []
-        },
-        {
-          "Strength": 13,
-          "Dexterity": 34,
-          "Wisdom": 4,
-          "Intelligence": 12,
-          "Constitution": 12,
-          "hitroll": 0,
-          "damageroll": 0,
-          "armor": 0,
-          "Hp": 312,
-          "max": {
-            "Strength": 0,
-            "Dexterity": 0,
-            "Wisdom": 0,
-            "Intelligence": 0,
-            "Constitution": 0,
-            "hitroll": 0,
-            "damageroll": 0,
-            "armor": 0,
-            "Hp": 500
-          },
-          "name": "hdid",
+          "name": "darryl",
           "head": [],
           "torso": [],
           "waist": [],
@@ -104,85 +76,17 @@
         }
       ],
       "name": "Campaign 1",
-      "room_id": "f00a3557-cb49-4b9e-a9cc-5a35d7fb5fe0",
-      "transport_id": "",
-      "character_count": 2,
-      "flags": {
-        "got_item": true
-      },
-      "inventory": [
-        {
-          "item_id": "stuff",
-          "durability": 500
-        },
-        {
-          "item_id": "stuff",
-          "durability": 500
-        },
-        {
-          "item_id": "a00abe0b-6132-4bb6-8b9d-a8ef95779260",
-          "durability": 20
-        }
-      ],
-      "gold": 45,
-      "lastupdate": "2026-07-25T08:09:46.686641",
-      "ticks": 0
-    },
-    {
-      "characters": [
-        {
-          "Strength": 15,
-          "Dexterity": 15,
-          "Wisdom": 15,
-          "Intelligence": 15,
-          "Constitution": 15,
-          "hitroll": 0,
-          "damageroll": 0,
-          "armor": 0,
-          "Hp": 500,
-          "max": {
-            "Strength": 0,
-            "Dexterity": 0,
-            "Wisdom": 0,
-            "Intelligence": 0,
-            "Constitution": 0,
-            "hitroll": 0,
-            "damageroll": 0,
-            "armor": 0,
-            "Hp": 500
-          },
-          "name": "bob",
-          "head": [],
-          "torso": [],
-          "waist": [],
-          "legs": [],
-          "hands": [],
-          "feet": [],
-          "arms": []
-        }
-      ],
-      "name": "Campaign 2",
       "room_id": "vnum0",
       "transport_id": "",
       "character_count": 1,
-      "flags": {
-        "got_item": true
-      },
-      "inventory": [
-        {
-          "item_id": "stuff",
-          "durability": 500
-        }
-      ],
+      "flags": {},
+      "inventory": [],
       "gold": 100,
-      "lastupdate": "2026-07-25T08:09:46.686641",
+      "lastupdate": "2026-12-13T19:26:18.780530",
       "ticks": 0
     }
   ],
-  "areas": {
-    "Coruscant": 1,
-    "Byss": 10001
-  },
+  "areas": {},
   "rooms": {
     "vnum0": {
       "areatype": "",
@@ -441,6 +345,7 @@
       "damageroll": 0,
       "armor": 0,
       "Hp": 500,
+      "exp": 0,
       "name": "somethingname",
       "value": 10,
       "durability": 500,
@@ -456,6 +361,7 @@
       "damageroll": 3,
       "armor": 0,
       "Hp": 500,
+      "exp": 0,
       "name": "thing",
       "value": 30,
       "durability": 3,
@@ -471,6 +377,7 @@
       "damageroll": 0,
       "armor": 10,
       "Hp": 500,
+      "exp": 0,
       "name": "pants",
       "value": 100,
       "durability": 20,

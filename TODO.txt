@@ -1,0 +1,15 @@
+username and password
+experience and leveling system
+classes skills
+races traits
+agro mobs
+practice skill mobs
+language mobs
+language per races
+set starting room for new campaign
+hp should not be pick_stat applicable
+when picking stats stop loop when out of stat points
+say command change to speaking outloud where mob does not need specified
+
+DONE
+single character campagns

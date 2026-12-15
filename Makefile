@@ -18,4 +18,5 @@ freeze:
 install:
 	pip install -r requirements.txt
 
-
+format:
+	python -m ruff format tests
