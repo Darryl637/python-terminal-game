@@ -5,7 +5,7 @@
       "name": "Star Commuter 2000",
       "room_index": 0,
       "is_docked": true,
-      "ticks_remaining": 8,
+      "ticks_remaining": 5,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -24,7 +24,7 @@
       "name": "shuttle 1234",
       "room_index": 0,
       "is_docked": false,
-      "ticks_remaining": 8,
+      "ticks_remaining": 5,
       "rooms": [
         {
           "landing_room_id": "fdbbf71f-4cbb-4f07-a454-f1cba1a7bd98",
@@ -64,6 +64,15 @@
             "armor": 0,
             "Hp": 500,
             "exp": 0
+          },
+          "min": {
+            "Combat": 0,
+            "Pilot": 0,
+            "Engineer": 0,
+            "Smuggler": 0,
+            "Bounty_Hunter": 0,
+            "Slicer": 0,
+            "Diplomate": 0
           },
           "name": "darryl",
           "head": [],

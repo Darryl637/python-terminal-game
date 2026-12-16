@@ -1,7 +1,7 @@
-username and password
-experience and leveling system
-classes skills
-races traits
+username = number / and password #variable to setpassword associated to campaign. if not exact match try again after three times using variable counter do something like lock campaign
+experience and leveling system #mathmatical structure for exp same for all using fuction to getlevel() update score sheet and prompt upon level increase
+classes skills #class UML diagram before starting to show classes and skills within and functions within this and level checking within this.
+races traits #race list built out, this list need integrated into campaign choices. state buffs or imbune characteristics applied automaticlly
 agro mobs
 practice skill mobs
 language mobs

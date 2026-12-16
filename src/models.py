@@ -25,6 +25,16 @@ class Layers(BaseModel):
     fifth: Union[HeldItem, None] = None
 
 
+class Levels(BaseModel):
+    Combat: int = 0
+    Pilot: int = 0
+    Engineer: int = 0
+    Smuggler: int = 0
+    Bounty_Hunter: int = 0
+    Slicer: int = 0
+    Diplomate: int = 0
+
+
 class Statistics(BaseModel):
     Strength: int = 0
     Dexterity: int = 0
@@ -40,6 +50,7 @@ class Statistics(BaseModel):
 
 class Character(Statistics):
     max: Statistics = Statistics()
+    min: Levels = Levels()
     name: str = ""
     head: List[
         Layers
@@ -423,11 +434,11 @@ class State(BaseModel):
                 output.append("")
             output.append(f"-= Score for {character.name} =-")
             calculated_score = self.calculate_score(character)
-            print(calculated_score)
             for stat in STATS:
                 original_score = getattr(character, stat)
                 output.append(f"{stat[0:3]}: {original_score}|{calculated_score[stat]}")
-
+            # for level in Levels:
+            #     print(level)
         return "\n".join(output)
 
     def search_rooms(self, search):
